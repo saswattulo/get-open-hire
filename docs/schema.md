@@ -40,7 +40,7 @@ status -> likely_closed when reports_closed >= 3 and reports_closed >= 2 * repor
 
 Thresholds are starting values. Tune later and log it in an ADR.
 
-Implemented in `db/migrations/0002_functions.sql` (ADR-0011):
+Implemented in `db/migrations/0002_functions.sql` (ADR-0012):
 
 - `recompute_job_confidence(job_id)` recounts `closed` and `still_open` votes, sets counters, confidence and status. Only `active` and `likely_closed` jobs change status; the job returns to `active` when the rule no longer holds.
 - `apply_job_report(job_id, visitor_hash, report_type)` upserts the visitor's single vote (latest wins) and returns the new counters. A trigger on `job_reports` keeps the job in sync for any write.

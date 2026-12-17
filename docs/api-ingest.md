@@ -99,7 +99,7 @@ Scope `write`. Marks the job `expired`. Records the source as the reason in `raw
 | 413 | Batch too large |
 | 429 | Rate limited, see `Retry-After` |
 
-Every error response has the shape `{ "error": { "code": "...", "message": "..." } }`. `429` also carries `retry_after_seconds`. The rate limit is per Worker isolate, so treat it as approximate (ADR-0012).
+Every error response has the shape `{ "error": { "code": "...", "message": "..." } }`. `429` also carries `retry_after_seconds`. The rate limit is per Worker isolate, so treat it as approximate (ADR-0016).
 
 ## Validation and normalisation rules
 

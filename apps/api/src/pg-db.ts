@@ -1,5 +1,5 @@
 import postgres from 'postgres';
-import type { PreparedJob } from '@openhire/shared';
+import type { PreparedJob } from '@getopenhire/shared';
 import type { Db, DbHandle, ExpireResult, JobRef, SourceRow, UpsertResult } from './db.js';
 
 /** Minimal driver-agnostic query surface. Params are primitives only (string, number, null). */

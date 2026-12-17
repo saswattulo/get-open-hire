@@ -1,4 +1,4 @@
-# Get Open Hire allows all crawlers, including AI crawlers (ADR-0012, docs/seo-geo-aeo.md).
+# Get Open Hire allows all crawlers, including AI crawlers (ADR-0015, docs/seo-geo-aeo.md).
 User-agent: *
 Allow: /
 

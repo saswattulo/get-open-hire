@@ -1,4 +1,4 @@
-# ADR-0011: postgres.js as the Worker database driver
+# ADR-0014: postgres.js as the Worker database driver
 
 - Date: 2026-12-17
 - Status: Accepted

@@ -1,4 +1,4 @@
--- Crowd confidence and likely_closed rules (docs/schema.md, ADR-0004, ADR-0011).
+-- Crowd confidence and likely_closed rules (docs/schema.md, ADR-0004, ADR-0012).
 \set ON_ERROR_STOP on
 begin;
 \ir _helpers.sql

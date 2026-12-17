@@ -1,5 +1,5 @@
-import { sha256Hex } from '@openhire/shared';
-import type { PreparedJob } from '@openhire/shared';
+import { sha256Hex } from '@getopenhire/shared';
+import type { PreparedJob } from '@getopenhire/shared';
 import type { Db, DbHandle, ExpireResult, JobRef, SourceRow, UpsertResult } from '../src/db.js';
 
 export interface FakeJob extends JobRef {

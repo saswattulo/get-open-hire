@@ -1,4 +1,4 @@
-# ADR-0011: Astro static pre-rendering for the frontend
+# ADR-0013: Astro static pre-rendering for the frontend
 
 - Date: 2026-12-17
 - Status: Accepted

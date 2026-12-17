@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@openhire/shared": "*",
+    "@getopenhire/shared": "*",
     "hono": "4.13.27",
     "postgres": "3.4.5",
     "zod": "4.6.7"

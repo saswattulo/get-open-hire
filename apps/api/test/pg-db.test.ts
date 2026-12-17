@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { prepareJob, sha256Hex } from '@openhire/shared';
+import { prepareJob, sha256Hex } from '@getopenhire/shared';
 import { PgDb } from '../src/pg-db.js';
 import type { Queryable } from '../src/pg-db.js';
 

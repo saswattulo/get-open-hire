@@ -1,4 +1,4 @@
-# ADR-0011: Derived vote counters and SQL maintenance functions
+# ADR-0012: Derived vote counters and SQL maintenance functions
 
 - Date: 2026-12-17
 - Status: Accepted

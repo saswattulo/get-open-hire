@@ -1,5 +1,5 @@
 -- 0002_functions.sql
--- Crowd confidence, report upsert and stale expiry. See docs/schema.md and ADR-0011.
+-- Crowd confidence, report upsert and stale expiry. See docs/schema.md and ADR-0012.
 
 -- Recount votes for one job and refresh counters, confidence and status.
 -- Counters are derived from job_reports every time (not incremented), so they

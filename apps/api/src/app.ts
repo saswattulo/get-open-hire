@@ -9,8 +9,8 @@ import {
   prepareJob,
   sha256Hex,
   toFieldErrors,
-} from '@openhire/shared';
-import type { FieldError } from '@openhire/shared';
+} from '@getopenhire/shared';
+import type { FieldError } from '@getopenhire/shared';
 import type { Db, DbHandle, SourceRow } from './db.js';
 import type { RateLimiter } from './ratelimit.js';
 
