@@ -5,7 +5,7 @@ description: Add a new job source (agent, scraper, API or sync job) that pushes 
 
 # Add an ingest source
 
-1. Create a source row and key with `scripts/create-source.ts <name> <type>`. The key is shown once. Store it as a secret (GitHub Actions secret or agent env var `OPENHIRE_API_KEY`). Never commit it.
+1. Create a source row and key with `DATABASE_URL=... node scripts/create-source.mjs <name> <type> [scopes] [rate_limit_per_min]` (see `docs/deploy.md`). The key is shown once. Store it as a secret (GitHub Actions secret or agent env var `OPENHIRE_API_KEY`). Never commit it.
 2. Map the source's fields to the job payload in `docs/api-ingest.md`. Required: `title`, `company_name`, `apply_url`. Pass the original record in `raw`. Set `source_url`.
 3. Call `check_duplicate` first for big batches, then `push_jobs` (max 100 per call).
 4. Do not invent data. Leave a field out if the source does not provide it.
