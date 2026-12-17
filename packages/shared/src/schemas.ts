@@ -87,7 +87,7 @@ export const JobInputSchema = z
     posted_at: opt(isoDate),
     valid_through: opt(isoDate),
     source_url: opt(urlField),
-    raw: z.preprocess(blankToUndefined, z.record(z.unknown()).default({})),
+    raw: z.preprocess(blankToUndefined, z.record(z.string(), z.unknown()).default({})),
   })
   .superRefine((j, ctx) => {
     if (j.salary_min !== undefined && j.salary_max !== undefined && j.salary_min > j.salary_max) {

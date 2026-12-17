@@ -12,14 +12,14 @@
   },
   "dependencies": {
     "@openhire/shared": "*",
-    "hono": "4.6.14",
+    "hono": "4.13.27",
     "postgres": "3.4.5",
-    "zod": "3.24.1"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "4.20241218.0",
     "@electric-sql/pglite": "0.2.15",
     "@types/node": "22.10.2",
-    "wrangler": "3.99.0"
+    "wrangler": "4.175.0"
   }
 }
