@@ -22,5 +22,6 @@ Newest last. Every decision has an ADR in `docs/decisions/`. Status: Accepted, S
 | [0016](decisions/0016-in-isolate-rate-limiting.md) | 2026-12-17 | Best-effort per-isolate rate limiting for ingest | Accepted |
 | [0017](decisions/0017-neon-postgres.md) | 2026-12-17 | Neon free tier as the Postgres provider | Accepted |
 | [0018](decisions/0018-server-side-rendering-on-workers.md) | 2026-12-17 | Server-side render on Workers with ~5 min edge cache; supersedes static-only (ADR-0013) | Accepted |
+| [0021](decisions/0021-vercel-for-initial-frontend-hosting.md) | 2026-12-17 | Deploy the frontend on Vercel first; API stays on Workers; Cloudflare Pages is the fallback | Accepted |
 
 To add one, use `.claude/skills/log-decision/SKILL.md`.
