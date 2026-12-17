@@ -1,0 +1,12 @@
+name = "get-open-hire-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-18"
+# postgres.js needs Node compatibility shims (Buffer, net via Workers sockets).
+compatibility_flags = ["nodejs_compat"]
+
+# Secrets are NOT stored here. Set them with:
+#   npx wrangler secret put DATABASE_URL
+# For local dev copy .dev.vars.example to .dev.vars.
+
+# Route (enable once the domain is on Cloudflare):
+# routes = [{ pattern = "api.getopenhire.org", custom_domain = true }]

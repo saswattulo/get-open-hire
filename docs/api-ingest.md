@@ -60,13 +60,34 @@ Required: `title`, `company_name`, `apply_url`. Everything else optional.
 
 `duplicate` means it matched an existing job; a sighting was recorded. Partial success is normal. Never fail the whole batch for one bad row.
 
+Details:
+
+- Body may also be a single bare job object instead of `{ "jobs": [...] }`.
+- `index` is the position in the request array. Rows are processed in order, so a repeat inside one batch is reported as `duplicate`.
+- A temporary storage error on one row returns `{ "status": "rejected", "retryable": true, "errors": [...] }`. Resend only those rows.
+- `description` is sanitised, then capped at 20000 characters. `title` and `company_name` are truncated to their caps, not rejected. A `raw` over 50 KB is replaced by `{ "_truncated": true, "_original_bytes": n }`.
+- Blank strings and `null` for optional fields mean "not given".
+- `apply_url` and `source_url` must be public http(s) URLs (no IPs, localhost or credentials). Salary needs `salary_currency`, and `salary_min <= salary_max`.
+- A sighting is stored per (job, source, `source_url`); when `source_url` is missing, `apply_url` is used so repeats from the same source do not pile up.
+- If the dedupe hash matches but `apply_url` differs, the first URL is kept and the new one is added to `raw.alt_apply_urls`.
+
 ## POST /v1/jobs/check
 
-Body `{ "jobs": [{ "title", "company_name", "city?" }] }`. Returns which would be duplicates without writing. Used by MCP `check_duplicate`.
+Body `{ "jobs": [{ "title", "company_name", "city?", "country_code?" }] }` (max 100). Returns which would be duplicates without writing. Used by MCP `check_duplicate`. Scope `write` or `read`.
+
+```json
+{ "results": [
+  { "index": 0, "status": "duplicate", "job_id": "...", "slug": "..." },
+  { "index": 1, "status": "new" },
+  { "index": 2, "status": "rejected", "errors": [{ "field": "title", "message": "..." }] }
+] }
+```
+
+Pass the same `city` / `country_code` you would send to `POST /v1/jobs`, because they are part of the dedupe hash.
 
 ## POST /v1/jobs/{id}/expire
 
-Scope `write`. Marks the job `expired`. Records the source as the reason.
+Scope `write`. Marks the job `expired`. Records the source as the reason in `raw.expired_by` (`source_id`, `source_name`, `at`). Idempotent. Returns `200 { "job_id", "slug", "status": "expired" }`, `404` if the job does not exist, `409` if it was `removed` (scam or takedown), `400` if the id is not a UUID. Never deletes.
 
 ## Errors
 
@@ -77,6 +98,8 @@ Scope `write`. Marks the job `expired`. Records the source as the reason.
 | 403 | Key lacks scope or source inactive |
 | 413 | Batch too large |
 | 429 | Rate limited, see `Retry-After` |
+
+Every error response has the shape `{ "error": { "code": "...", "message": "..." } }`. `429` also carries `retry_after_seconds`. The rate limit is per Worker isolate, so treat it as approximate (ADR-0012).
 
 ## Validation and normalisation rules
 

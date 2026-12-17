@@ -1,0 +1,76 @@
+# @openhire/api
+
+The ingest Worker for Get Open Hire: Cloudflare Workers + Hono + TypeScript. It is the only writer of job rows. Contract: [`docs/api-ingest.md`](../../docs/api-ingest.md).
+
+## Endpoints
+
+| Method and path | Scope | What it does |
+| --- | --- | --- |
+| `POST /v1/jobs` | `write` | Batch (max 100) or single job. Per-row `created`, `duplicate` or `rejected`. |
+| `POST /v1/jobs/check` | `write` or `read` | Which jobs would be duplicates. No writes. |
+| `POST /v1/jobs/{id}/expire` | `write` | Marks a job `expired`, records the source. |
+| `GET /healthz` | none | Liveness. |
+
+## Layout
+
+```
+src/app.ts        Hono app: auth, rate limit, routes (no I/O of its own)
+src/db.ts         Db interface the app depends on
+src/pg-db.ts      Postgres implementation (all SQL lives here) + postgres.js connection
+src/ratelimit.ts  Per-source limiter (best effort per isolate, ADR-0012)
+src/index.ts      Worker entry, wires the real pieces
+test/             Fake DB for HTTP tests, PGlite tests for the SQL, opt-in real-driver e2e
+```
+
+Validation, normalisation, URL canonicalisation, HTML sanitising and the dedupe hash live in [`packages/shared`](../../packages/shared) so the MCP server and sync jobs use the same code.
+
+## Run locally
+
+```bash
+npm install                      # at the repo root
+cp apps/api/.dev.vars.example apps/api/.dev.vars   # then fill DATABASE_URL
+psql "$DATABASE_URL" -f db/migrations/0001_init.sql
+npm run dev -w @openhire/api     # http://localhost:8787
+```
+
+Create a source and key (the key is shown once, only its hash is stored):
+
+```bash
+KEY="goh_live_$(openssl rand -base64 24 | tr '+/' '-_' | tr -d '=\n')"
+HASH=$(printf %s "$KEY" | sha256sum | cut -d' ' -f1)
+psql "$DATABASE_URL" -c "insert into sources (name, type, api_key_hash) values ('local-dev', 'manual', '$HASH')"
+echo "$KEY"
+```
+
+Push a job:
+
+```bash
+curl -s localhost:8787/v1/jobs -H "Authorization: Bearer $KEY" -H 'content-type: application/json' \
+  -d '{"jobs":[{"title":"AI Engineer","company_name":"Acme AI","apply_url":"https://acme.ai/careers/ai-engineer"}]}'
+```
+
+## Test and typecheck
+
+```bash
+npm run typecheck                 # whole workspace
+npm test                          # unit tests, fake DB, PGlite (real SQL on the real migration)
+
+# optional: also exercise the real postgres.js driver against a Postgres with 0001_init.sql applied
+TEST_DATABASE_URL=postgres://postgres@127.0.0.1:5432/goh npm test -w @openhire/api
+```
+
+## Deploy
+
+```bash
+npx wrangler secret put DATABASE_URL     # never commit secrets
+npm run deploy -w @openhire/api
+```
+
+`wrangler.toml` has no secrets. The `nodejs_compat` flag is required by postgres.js. Bundle is about 65 KB gzipped, well inside the free plan.
+
+## Notes and limits
+
+- Rate limiting is per Worker isolate, so it is approximate (ADR-0012).
+- The Worker opens one short-lived Postgres connection per request (ADR-0011). Add Hyperdrive via a new ADR if connection setup becomes a bottleneck.
+- Rows in a batch are processed sequentially so in-batch duplicates are detected. A 100-row batch is up to 100 round trips; keep an eye on Worker CPU time on the free plan.
+- Nothing logs raw keys, IPs or user agents.
