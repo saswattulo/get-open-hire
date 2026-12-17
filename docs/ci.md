@@ -10,7 +10,7 @@ All workflows live in `.github/workflows/`, use only the `pull_request` trigger 
 | `security.yml` | every PR, push to `main`, weekly | dependency review (blocks new high/critical runtime vulnerabilities); `npm audit --omit=dev --audit-level=high` (informational, never blocks) | `npm audit --omit=dev --audit-level=high` |
 | `pr-conventions.yml` | every PR | branch name and PR title format ([git conventions](git-conventions.md)) | n/a |
 
-Dependabot opens weekly PRs for npm and GitHub Actions versions (`.github/dependabot.yml`).
+Dependabot is not used (ADR-0022). Dependencies are updated by hand; the weekly `npm audit` job and dependency review still report vulnerabilities.
 
 ## Notes
 
