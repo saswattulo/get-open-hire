@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "4.20241218.0",
-    "@electric-sql/pglite": "0.2.15",
+    "@electric-sql/pglite": "0.6.3",
     "@types/node": "22.10.2",
     "wrangler": "4.175.0"
   }
