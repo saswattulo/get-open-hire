@@ -1,0 +1,17 @@
+{
+  "name": "@getopenhire/web",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "check:jsonld": "node scripts/check-jsonld.mjs",
+    "check:layout": "node scripts/check-layout.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.2"
+  }
+}

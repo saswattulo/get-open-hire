@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { REPO } from '../lib/format';
+---
+<Base title="About and how it works" description="Get Open Hire is a free, open-source job portal. Learn how jobs are collected and how visitors verify whether a job is still open." path="/about">
+  <h1>About Get Open Hire</h1>
+  <p class="answer">Get Open Hire is a free, open-source job portal. Jobs come from public sources and partner agents. Visitors report closed jobs, and the site shows that status next to each listing.</p>
+  <div class="prose">
+    <h2>How do we collect jobs?</h2>
+    <p>Agents and pipelines push jobs through one ingest API. Duplicates are merged. Every job links to the original employer apply page.</p>
+    <h2>How does crowd verification work?</h2>
+    <p>Visitors can report a job as closed or still open. One vote per visitor per job. Three or more closed reports, at least twice the open reports, mark a job as likely closed. Jobs are never deleted because of reports.</p>
+    <h2>Is it really free?</h2>
+    <p>Yes. No accounts, no paid placements. The code is on <a href={REPO} rel="noopener">GitHub</a>.</p>
+  </div>
+</Base>

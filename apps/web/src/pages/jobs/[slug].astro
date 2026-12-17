@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getClient } from '../../lib/api/client';
+import { REMOTE_LABEL, TYPE_LABEL, type Job } from '../../lib/types';
+import { crowd, fmtDate, isIndexable, salaryText } from '../../lib/format';
+import { breadcrumbs, jobPosting } from '../../lib/jsonld';
+
+export async function getStaticPaths() {
+  const jobs = await getClient().listAll();
+  return jobs.map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+const { job } = Astro.props as { job: Job };
+const c = crowd(job);
+const salary = salaryText(job);
+const posting = jobPosting(job);
+const path = `/jobs/${job.slug}`;
+const desc = `${job.title} at ${job.company_name}, ${job.location_text}. ${REMOTE_LABEL[job.remote_type]}, ${TYPE_LABEL[job.employment_type]}. Posted ${fmtDate(job.posted_at)}.${salary ? ' Salary ' + salary + '.' : ''}`;
+const paras = job.description.split(/\n{2,}/);
+const closed = job.status === 'expired' ? 'This job has expired. It is kept for reference and cannot be applied to here.' : job.status === 'likely_closed' ? 'Likely closed. Several visitors report this job is no longer open. You can still try the apply link.' : '';
+---
+<Base title={`${job.title} at ${job.company_name}`} description={desc} path={path} noindex={!isIndexable(job)} ogType="article" mdPath={`${path}.md`}
+  jsonld={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Jobs', path: '/jobs' }, { name: job.title, path }]), ...(posting ? [posting] : [])]}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/jobs">Jobs</a> / <span>{job.title}</span></nav>
+  {closed && <p class={`banner ${job.status === 'expired' ? 'bad' : 'warn'}`} role="status">{closed}</p>}
+  <div class="detail">
+    <article class="prose">
+      <h1>{job.title}</h1>
+      <p style="color:var(--muted)">{job.company_name} · {job.location_text}</p>
+      <p><span class={`badge ${c.tone}`} id="crowd-badge">{c.label}</span></p>
+      <h2>About this job</h2>
+      {paras.map((p) => <p>{p}</p>)}
+      {job.skills.length > 0 && <><h2>Skills</h2><ul class="chips">{job.skills.map((s) => <li class="chip">{s}</li>)}</ul></>}
+      <h2>Is this job still open?</h2>
+      <p>{job.status === 'expired' ? 'No. This job has expired.' : `${c.label}. Last verified ${job.last_verified_at ? fmtDate(job.last_verified_at) : 'not yet'}. Tell other visitors what you found.`}</p>
+    </article>
+    <aside class="panel" aria-label="Job summary and actions">
+      <h2 style="font-size:1.1rem">At a glance</h2>
+      <dl class="facts">
+        <dt>Work mode</dt><dd>{REMOTE_LABEL[job.remote_type]}</dd>
+        <dt>Type</dt><dd>{TYPE_LABEL[job.employment_type]}</dd>
+        <dt>Location</dt><dd>{job.location_text}</dd>
+        {salary && <><dt>Salary</dt><dd>{salary}</dd></>}
+        <dt>Posted</dt><dd>{fmtDate(job.posted_at)}</dd>
+        {job.valid_through && <><dt>Closes</dt><dd>{fmtDate(job.valid_through)}</dd></>}
+        {job.last_verified_at && <><dt>Last verified</dt><dd>{fmtDate(job.last_verified_at)}</dd></>}
+      </dl>
+      <div class="sticky-actions" id="actions" data-job-id={job.id}>
+        {job.status !== 'expired' && <a class="btn primary" href={job.apply_url} rel="noopener nofollow ugc" target="_blank">Apply now</a>}
+        <button class="btn" type="button" data-report="closed">Report closed</button>
+        <button class="btn" type="button" data-report="still_open">Still open</button>
+      </div>
+      <p class="report-note" id="report-note" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  <script>
+    import { sendReport } from '../../lib/api/report';
+    import type { ReportType } from '../../lib/types';
+    const box = document.getElementById('actions')!;
+    const note = document.getElementById('report-note')!;
+    box.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-report]');
+      if (!btn) return;
+      btn.disabled = true;
+      const r = await sendReport(box.dataset.jobId!, btn.dataset.report as ReportType);
+      note.textContent = r.duplicate ? 'You already reported this job. Thanks.' : 'Thanks. Your report was recorded (demo mode: not sent to the server yet).';
+      box.querySelectorAll<HTMLButtonElement>('[data-report]').forEach((b) => (b.disabled = true));
+    });
+  </script>
+</Base>

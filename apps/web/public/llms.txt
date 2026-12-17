@@ -1,0 +1,18 @@
+# Get Open Hire
+
+> Get Open Hire is a free, open-source job portal. Jobs are collected through one ingest API and every listing links to the original employer apply page. Visitors report whether a job is still open, and that crowd status is shown on each listing.
+
+## Key pages
+- [All jobs](https://getopenhire.org/jobs): searchable list with remote, type and location filters
+- [About and how it works](https://getopenhire.org/about): how jobs are collected and how crowd verification works
+- [Full listing in text](https://getopenhire.org/llms-full.txt): every active job in plain text
+
+## Machine-readable
+- Every job page has a markdown version: append `.md` to `/jobs/{slug}`
+- Sitemap: https://getopenhire.org/sitemap-index.xml
+- Public API (planned): https://api.getopenhire.org/v1/search
+- Source code: https://github.com/saswattulo/get-open-hire
+
+## Notes
+- Entity name: Get Open Hire. Canonical domain: getopenhire.org.
+- Job pages include schema.org JobPosting markup. Salary is shown only when the source gave it.
