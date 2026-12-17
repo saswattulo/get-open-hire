@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import JobCard from '../components/JobCard.astro';
+import { getClient } from '../lib/api/client';
+import { fmtDate } from '../lib/format';
+const { jobs } = await getClient().search();
+const latest = jobs.map((j) => j.last_verified_at ?? j.posted_at).sort().at(-1)!;
+const remote = jobs.filter((j) => j.remote_type === 'remote').length;
+---
+<Base title="Get Open Hire: free, open-source job board" description="Search free, open-source job listings with crowd-verified status. Every job links straight to the employer's apply page." path="/">
+  <section class="hero">
+    <h1>Find jobs that are still open.</h1>
+    <p>Get Open Hire is a free, open-source job portal. Visitors report closed jobs so you waste less time.</p>
+    <form class="search" action="/jobs" method="get" role="search">
+      <label class="visually-hidden" for="q">Search jobs</label>
+      <input id="q" name="q" type="search" placeholder="Job title, skill or company" autocomplete="off" enterkeyhint="search" />
+      <button class="btn primary" type="submit">Search jobs</button>
+    </form>
+  </section>
+  <p class="answer"><strong>Direct answer:</strong> Get Open Hire lists {jobs.length} active jobs, {remote} of them remote, last verified on {fmtDate(latest)}. Each job links to the original apply page and shows what visitors say about its status.</p>
+  <h2>Latest jobs</h2>
+  <ul class="jobs">{jobs.slice(0, 4).map((j) => <JobCard job={j} tag="h3" />)}</ul>
+  <p style="margin-top:1rem"><a class="btn" href="/jobs">Browse all {jobs.length} jobs</a></p>
+</Base>

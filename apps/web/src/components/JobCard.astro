@@ -1,0 +1,21 @@
+---
+import { REMOTE_LABEL, TYPE_LABEL, type Job } from '../lib/types';
+import { crowd, fmtDate, salaryText } from '../lib/format';
+interface Props { job: Job; tag?: 'h2' | 'h3'; }
+const { job, tag: Tag = 'h2' } = Astro.props;
+const c = crowd(job);
+const salary = salaryText(job);
+---
+<li class="card job-card"
+  data-remote={job.remote_type} data-type={job.employment_type} data-country={job.country_name ?? 'Worldwide'}
+  data-text={[job.title, job.company_name, job.location_text, ...job.skills].join(' ').toLowerCase()}>
+  <Tag><a href={`/jobs/${job.slug}`}>{job.title}</a></Tag>
+  <p class="meta">{job.company_name} · {job.location_text}</p>
+  <ul class="chips" aria-label="Job details">
+    <li class="chip">{REMOTE_LABEL[job.remote_type]}</li>
+    <li class="chip">{TYPE_LABEL[job.employment_type]}</li>
+    {salary && <li class="chip">{salary}</li>}
+    <li class="chip">Posted {fmtDate(job.posted_at)}</li>
+  </ul>
+  <p style="margin:.6rem 0 0"><span class={`badge ${c.tone}`}>{c.label}</span></p>
+</li>

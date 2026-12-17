@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import JobCard from '../components/JobCard.astro';
+import { getClient } from '../lib/api/client';
+import { fmtDate } from '../lib/format';
+import { breadcrumbs, itemList } from '../lib/jsonld';
+import { REMOTE_LABEL, TYPE_LABEL } from '../lib/types';
+
+const { jobs } = await getClient().search();
+const count = (f: (j: (typeof jobs)[number]) => boolean) => jobs.filter(f).length;
+const countries = [...new Set(jobs.map((j) => j.country_name ?? 'Worldwide'))].sort();
+const latest = jobs.map((j) => j.last_verified_at ?? j.posted_at).sort().at(-1)!;
+const answer = `There are ${jobs.length} active jobs on Get Open Hire, last verified on ${fmtDate(latest)}. ${count((j) => j.remote_type === 'remote')} are remote, ${count((j) => j.remote_type === 'hybrid')} are hybrid and ${count((j) => j.remote_type === 'onsite')} are on-site, across ${countries.length} locations. Each listing links to the employer's own apply page and shows how many visitors say it is closed.`;
+---
+<Base title="All jobs" description={answer.slice(0, 155)} path="/jobs"
+  jsonld={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Jobs', path: '/jobs' }]), itemList(jobs)]}>
+  <h1>Jobs</h1>
+  <p class="answer" id="direct-answer">{answer}</p>
+  <button class="btn filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters" style="margin-bottom:1rem">Filters</button>
+  <div class="list-layout">
+    <button class="scrim" id="scrim" type="button" tabindex="-1" aria-label="Close filters" hidden></button>
+    <form class="filters" id="filters" action="/jobs" method="get" role="search" aria-label="Job filters">
+      <div class="head"><h2 style="margin:0;font-size:1.1rem">Filters</h2><button class="btn drawer-close" id="filter-close" type="button">Close</button></div>
+      <div class="field"><label for="f-q">Search</label><input id="f-q" name="q" type="search" autocomplete="off" /></div>
+      <div class="field"><label for="f-remote">Work mode</label>
+        <select id="f-remote" name="remote"><option value="">Any</option>{Object.entries(REMOTE_LABEL).map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+      <div class="field"><label for="f-type">Job type</label>
+        <select id="f-type" name="type"><option value="">Any</option>{Object.entries(TYPE_LABEL).map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+      <div class="field"><label for="f-location">Location</label>
+        <select id="f-location" name="location"><option value="">Anywhere</option>{countries.map((c) => <option value={c}>{c}</option>)}</select></div>
+      <div class="actions"><button class="btn primary" type="submit" id="apply-filters">Show jobs</button><button class="btn" type="reset" id="reset-filters">Clear</button></div>
+    </form>
+    <section aria-labelledby="results-h">
+      <h2 id="results-h" class="visually-hidden">Results</h2>
+      <p id="result-count" role="status" aria-live="polite"><strong>{jobs.length}</strong> jobs</p>
+      <ul class="jobs" id="job-list">{jobs.map((j) => <JobCard job={j} />)}</ul>
+      <p class="empty" id="empty" hidden>No jobs match these filters. Try clearing one.</p>
+    </section>
+  </div>
+  <script>
+    const $ = (id: string) => document.getElementById(id)!;
+    const form = $('filters') as HTMLFormElement;
+    const cards = [...document.querySelectorAll<HTMLElement>('.job-card')];
+    const get = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value;
+    const params = new URLSearchParams(location.search);
+    for (const n of ['q', 'remote', 'type', 'location']) (form.elements.namedItem(n) as HTMLInputElement).value = params.get(n) ?? '';
+
+    function apply() {
+      const q = get('q').trim().toLowerCase(), remote = get('remote'), type = get('type'), loc = get('location');
+      let shown = 0;
+      for (const c of cards) {
+        const ok = (!q || c.dataset.text!.includes(q)) && (!remote || c.dataset.remote === remote) && (!type || c.dataset.type === type) && (!loc || c.dataset.country === loc);
+        c.hidden = !ok; if (ok) shown++;
+      }
+      $('result-count').innerHTML = `<strong>${shown}</strong> job${shown === 1 ? '' : 's'}`;
+      $('empty').hidden = shown > 0;
+      const next = new URLSearchParams();
+      for (const n of ['q', 'remote', 'type', 'location']) if (get(n)) next.set(n, get(n));
+      history.replaceState(null, '', location.pathname + (next.size ? '?' + next : ''));
+    }
+    form.addEventListener('input', apply);
+    form.addEventListener('reset', () => setTimeout(apply));
+    form.addEventListener('submit', (e) => { e.preventDefault(); apply(); closeDrawer(); });
+
+    const toggle = $('filter-toggle'), scrim = $('scrim');
+    function openDrawer() { form.classList.add('open'); scrim.hidden = false; document.body.classList.add('drawer-open'); toggle.setAttribute('aria-expanded', 'true'); (form.elements[0] as HTMLElement).focus(); }
+    function closeDrawer() { form.classList.remove('open'); scrim.hidden = true; document.body.classList.remove('drawer-open'); toggle.setAttribute('aria-expanded', 'false'); }
+    toggle.addEventListener('click', () => (form.classList.contains('open') ? closeDrawer() : openDrawer()));
+    $('filter-close').addEventListener('click', () => { closeDrawer(); toggle.focus(); });
+    scrim.addEventListener('click', closeDrawer);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && form.classList.contains('open')) { closeDrawer(); toggle.focus(); } });
+    apply();
+  </script>
+</Base>
