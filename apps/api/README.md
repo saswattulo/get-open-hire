@@ -9,12 +9,17 @@ The ingest Worker for Get Open Hire: Cloudflare Workers + Hono + TypeScript. It 
 | `POST /v1/jobs` | `write` | Batch (max 100) or single job. Per-row `created`, `duplicate` or `rejected`. |
 | `POST /v1/jobs/check` | `write` or `read` | Which jobs would be duplicates. No writes. |
 | `POST /v1/jobs/{id}/expire` | `write` | Marks a job `expired`, records the source. |
+| `GET /v1/search`, `GET /v1/jobs/{slug}` | none | Public search and job detail, cached at the edge. See [`docs/api-public.md`](../../docs/api-public.md). |
+| `POST /v1/jobs/{id}/report` | none | Crowd report (closed, still_open, scam, wrong_info), one vote per visitor per job. |
+| `/v1/tracker/...` | none | No-login application tracker. |
 | `GET /healthz` | none | Liveness. |
 
 ## Layout
 
 ```
-src/app.ts        Hono app: auth, rate limit, routes (no I/O of its own)
+src/app.ts        Hono app: API-key auth, rate limit, ingest routes (no I/O of its own)
+src/public.ts     Public routes: search, detail, reports, tracker, CORS, per-visitor limits
+src/http.ts       Shared error body and JSON body reader
 src/db.ts         Db interface the app depends on
 src/pg-db.ts      Postgres implementation (all SQL lives here) + postgres.js connection
 src/ratelimit.ts  Per-source limiter (best effort per isolate, ADR-0016)
@@ -28,8 +33,8 @@ Validation, normalisation, URL canonicalisation, HTML sanitising and the dedupe 
 
 ```bash
 npm install                      # at the repo root
-cp apps/api/.dev.vars.example apps/api/.dev.vars   # then fill DATABASE_URL
-psql "$DATABASE_URL" -f db/migrations/0001_init.sql
+cp apps/api/.dev.vars.example apps/api/.dev.vars   # then fill DATABASE_URL and VISITOR_HASH_SALT_SECRET
+psql "$DATABASE_URL" -f db/migrations/0001_init.sql -f db/migrations/0002_functions.sql
 npm run dev -w @openhire/api     # http://localhost:8787
 ```
 
@@ -55,7 +60,7 @@ curl -s localhost:8787/v1/jobs -H "Authorization: Bearer $KEY" -H 'content-type:
 npm run typecheck                 # whole workspace
 npm test                          # unit tests, fake DB, PGlite (real SQL on the real migration)
 
-# optional: also exercise the real postgres.js driver against a Postgres with 0001_init.sql applied
+# optional: also exercise the real postgres.js driver against a Postgres 15+ with 0001 and 0002 applied
 TEST_DATABASE_URL=postgres://postgres@127.0.0.1:5432/goh npm test -w @openhire/api
 ```
 
@@ -63,10 +68,11 @@ TEST_DATABASE_URL=postgres://postgres@127.0.0.1:5432/goh npm test -w @openhire/a
 
 ```bash
 npx wrangler secret put DATABASE_URL     # never commit secrets
+npx wrangler secret put VISITOR_HASH_SALT_SECRET   # long random string, needed by the public endpoints
 npm run deploy -w @openhire/api
 ```
 
-`wrangler.toml` has no secrets. The `nodejs_compat` flag is required by postgres.js. Bundle is about 65 KB gzipped, well inside the free plan.
+`wrangler.toml` has no secrets. The `nodejs_compat` flag is required by postgres.js. Bundle is about 175 KB gzipped (wrangler dry run), well inside the free plan.
 
 ## Notes and limits
 

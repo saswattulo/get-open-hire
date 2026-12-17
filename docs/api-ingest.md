@@ -111,10 +111,4 @@ Every error response has the shape `{ "error": { "code": "...", "message": "..."
 
 ## Public read and report endpoints (frontend)
 
-- `GET /v1/search?q=&location=&remote=&type=&page=`
-- `GET /v1/jobs/{slug}`
-- `POST /v1/jobs/{id}/report` body `{ "type": "closed" | "still_open" | "scam" | "wrong_info" }`
-- `GET /v1/tracker/{username}` and `PUT /v1/tracker/{username}/applications/{job_id}`
-- `POST /v1/tracker` creates a user with a generated username (optionally a chosen one).
-
-Public endpoints are rate limited per hashed visitor and cached at the edge where safe.
+These need no API key and are documented in [`api-public.md`](api-public.md): `GET /v1/search`, `GET /v1/jobs/{slug}`, `POST /v1/jobs/{id}/report`, and the tracker endpoints under `/v1/tracker`. They are rate limited per hashed visitor and cached at the edge where safe (ADR-0019).
