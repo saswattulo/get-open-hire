@@ -1,7 +1,7 @@
 # ADR-0013: Astro static pre-rendering for the frontend
 
 - Date: 2026-12-17
-- Status: Accepted
+- Status: Superseded by ADR-0018 (rendering approach)
 - Deciders: Saswat Tulo
 
 ## Context
