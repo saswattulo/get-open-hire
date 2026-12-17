@@ -57,3 +57,7 @@ select expire_stale_jobs(30);
 ## Adding a migration
 
 Create `db/migrations/NNNN_short_name.sql`, add tests, update `docs/schema.md`, and log an ADR if it is a schema or contract decision (`.claude/skills/log-decision/SKILL.md`).
+
+## Applying to a real database
+
+`DATABASE_URL=... node scripts/migrate.mjs` applies the migrations once each and records them in `schema_migrations`. See `docs/deploy.md`.
