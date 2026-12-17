@@ -40,9 +40,19 @@ status -> likely_closed when reports_closed >= 3 and reports_closed >= 2 * repor
 
 Thresholds are starting values. Tune later and log it in an ADR.
 
+Implemented in `db/migrations/0002_functions.sql` (ADR-0011):
+
+- `recompute_job_confidence(job_id)` recounts `closed` and `still_open` votes, sets counters, confidence and status. Only `active` and `likely_closed` jobs change status; the job returns to `active` when the rule no longer holds.
+- `apply_job_report(job_id, visitor_hash, report_type)` upserts the visitor's single vote (latest wins) and returns the new counters. A trigger on `job_reports` keeps the job in sync for any write.
+- `scam` and `wrong_info` are stored but do not touch counters or status.
+
 ## Stale expiry
 
-Maintenance cron: if `last_seen_at < now() - interval '21 days'`, set `expired`. Per-source overrides allowed later.
+Maintenance cron: `select expire_stale_jobs();` (default 21 days, or pass a number of days) sets `expired` on `active` and `likely_closed` jobs whose `last_seen_at` is older, and returns how many. Per-source overrides allowed later.
+
+## Constraints and indexes
+
+All constraints are named (`jobs_status_check`, `job_reports_one_vote_per_visitor`, ...) so API error handling and later `ALTER`s can refer to them. `job_sightings` uses `UNIQUE NULLS NOT DISTINCT` so a missing `source_url` cannot create duplicate sightings (needs Postgres 15+). Listing, expiry and country indexes are partial on live statuses to stay small as expired rows accumulate.
 
 ## Salary
 
