@@ -16,10 +16,13 @@ Newest last. Every decision has an ADR in `docs/decisions/`. Status: Accepted, S
 | [0010](decisions/0010-git-naming-conventions.md) | 2026-12-17 | Branch, commit and PR naming: type/scope-description, CI enforced | Accepted |
 | [0011](decisions/0011-mcp-server-implementation.md) | 2026-12-17 | MCP server: official SDK over stdio, env-only config, auto-split batches, local types until shared lands | Accepted |
 | [0012](decisions/0012-derived-vote-counters-and-expiry-function.md) | 2026-12-17 | Vote counters are derived from job_reports; SQL functions for reports and stale expiry | Accepted |
-| [0013](decisions/0013-astro-static-frontend.md) | 2026-12-17 | Astro static pre-rendering for the frontend (rebuild strategy to be decided) | Accepted |
+| [0013](decisions/0013-astro-static-frontend.md) | 2026-12-17 | Astro static pre-rendering for the frontend (rebuild strategy to be decided) | Superseded by 0018 |
 | [0014](decisions/0014-postgres-js-driver-for-worker.md) | 2026-12-17 | postgres.js behind a Queryable interface in the Worker | Accepted |
 | [0015](decisions/0015-allow-ai-crawlers.md) | 2026-12-17 | Allow AI crawlers in robots.txt | Accepted |
 | [0016](decisions/0016-in-isolate-rate-limiting.md) | 2026-12-17 | Best-effort per-isolate rate limiting for ingest | Accepted |
+| [0017](decisions/0017-neon-postgres.md) | 2026-12-17 | Neon free tier as the Postgres provider | Accepted |
+| [0018](decisions/0018-server-side-rendering-on-workers.md) | 2026-12-17 | Server-side render on Workers with ~5 min edge cache; supersedes static-only (ADR-0013) | Accepted |
 | [0019](decisions/0019-public-endpoints-visitor-hash-and-limits.md) | 2026-12-17 | Public endpoints: daily-salted visitor hash, per-visitor limits, edge cache headers, trigram typo search | Accepted |
+| [0020](decisions/0020-ci-workflows.md) | 2026-12-17 | CI on GitHub Actions: root lockfile, DB service container, pinned Playwright, informational npm audit | Accepted |
 
 To add one, use `.claude/skills/log-decision/SKILL.md`.

@@ -1,0 +1,47 @@
+name: CI
+
+# Typecheck, test and build. Uses `pull_request` (never `pull_request_target`), so fork PRs run with a
+# read-only token and no secrets. Nothing here interpolates PR titles, branch names or bodies into shell.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          # One lockfile at the root covers every workspace, including packages/mcp and apps/web.
+          # The package-level lockfiles in packages/mcp and apps/web are not used by `npm ci` here.
+          cache-dependency-path: package-lock.json
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      # Each workspace has its own typecheck/test scripts; the root scripts fan out with --workspaces
+      # (packages/shared, apps/api, packages/mcp). Steps stay separate so a failure names its stage.
+      - name: Typecheck (shared, api, mcp)
+        run: npm run typecheck
+
+      - name: Test (shared, api, mcp)
+        run: npm test
+
+      - name: Build web
+        run: npm run build:web

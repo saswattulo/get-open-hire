@@ -1,0 +1,57 @@
+name: Web checks
+
+# Builds apps/web, serves it with `astro preview` and runs the JSON-LD and Playwright layout checks
+# (phone, tablet and laptop viewports). See scripts/ci-web-checks.sh.
+on:
+  pull_request:
+    paths:
+      - "apps/web/**"
+      - "package-lock.json"
+      - "scripts/ci-web-checks.sh"
+      - ".github/workflows/web-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - "package-lock.json"
+      - "scripts/ci-web-checks.sh"
+      - ".github/workflows/web-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: JSON-LD and layout checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Build, preview, run checks
+        run: scripts/ci-web-checks.sh
+
+      - name: Upload layout screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-screenshots
+          path: apps/web/shots/
+          if-no-files-found: ignore
+          retention-days: 7
