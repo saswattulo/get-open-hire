@@ -106,7 +106,11 @@ export const ApplicationPutSchema = z.object({
     .transform((v) => (v === undefined ? undefined : v === null || v.trim() === '' ? null : v.trim()))
     .refine((v) => v === undefined || v === null || v.length <= NOTE_MAX, `must be at most ${NOTE_MAX} characters`),
 });
-export type ApplicationPut = z.infer<typeof ApplicationPutSchema>;
+/** `note` undefined keeps the stored note, null clears it. */
+export interface ApplicationPut {
+  status: ApplicationStatus;
+  note?: string | null;
+}
 
 // --- username generator ----------------------------------------------------
 
