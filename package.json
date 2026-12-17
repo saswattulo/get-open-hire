@@ -9,7 +9,11 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present",
+    "build:web": "npm run build -w @getopenhire/web",
+    "ci": "npm run typecheck && npm test && npm run build:web",
+    "ci:db": "scripts/ci-db.sh",
+    "ci:web": "scripts/ci-web-checks.sh"
   },
   "devDependencies": {
     "typescript": "5.7.3",
