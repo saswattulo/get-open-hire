@@ -12,16 +12,24 @@ import {
 } from '@getopenhire/shared';
 import type { FieldError } from '@getopenhire/shared';
 import type { Db, DbHandle, SourceRow } from './db.js';
+import { errorBody } from './http.js';
+import { createPublicRoutes } from './public.js';
 import type { RateLimiter } from './ratelimit.js';
 
 export interface Env {
   DATABASE_URL: string;
+  /** Secret for the daily visitor hash used by public rate limits and crowd reports. */
+  VISITOR_HASH_SALT_SECRET?: string;
+  /** Comma-separated origins allowed by CORS on the public endpoints. Defaults to getopenhire.org. */
+  SITE_ORIGIN?: string;
 }
 
 export interface AppDeps {
   openDb(env: Env): DbHandle;
   rateLimiter: RateLimiter;
   now?: () => number;
+  /** Test hook: username generator for POST /v1/tracker. */
+  generateUsername?: () => string;
 }
 
 type Vars = { db: Db; source: SourceRow };
@@ -30,10 +38,6 @@ type AppContext = Context<{ Bindings: Env; Variables: Vars }>;
 const MAX_BODY_BYTES = 8 * 1024 * 1024;
 const KEY_PATTERN = /^goh_live_[A-Za-z0-9_-]{20,64}$/;
 const LAST_USED_REFRESH_MS = 5 * 60_000;
-
-function errorBody(code: string, message: string, extra?: Record<string, unknown>) {
-  return { error: { code, message, ...extra } };
-}
 
 async function readJson(c: AppContext): Promise<{ ok: true; body: unknown } | { ok: false; res: Response }> {
   const text = await c.req.text();
@@ -64,7 +68,10 @@ export function createApp(deps: AppDeps) {
   app.get('/', (c) => c.json({ name: 'get-open-hire-api', version: 'v1' }));
   app.get('/healthz', (c) => c.json({ ok: true }));
 
-  // Auth + rate limit for everything under /v1.
+  // Public, unauthenticated endpoints. Registered before the auth middleware so they never see it.
+  app.route('/', createPublicRoutes(deps));
+
+  // Auth + rate limit for everything else under /v1.
   app.use('/v1/*', async (c, next) => {
     const header = c.req.header('Authorization') ?? '';
     const m = /^Bearer\s+(\S+)$/i.exec(header);

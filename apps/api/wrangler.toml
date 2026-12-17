@@ -6,6 +6,10 @@ compatibility_flags = ["nodejs_compat"]
 
 # Secrets are NOT stored here. Set them with:
 #   npx wrangler secret put DATABASE_URL
+#   npx wrangler secret put VISITOR_HASH_SALT_SECRET
+# Optional CORS allow list for the public endpoints (default: getopenhire.org):
+# [vars]
+# SITE_ORIGIN = "https://getopenhire.org,https://www.getopenhire.org"
 # For local dev copy .dev.vars.example to .dev.vars.
 
 # Route (enable once the domain is on Cloudflare):
