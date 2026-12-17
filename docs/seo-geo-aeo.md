@@ -11,7 +11,7 @@ These are hard requirements for every public page. A frontend PR that breaks the
 - Respect `prefers-color-scheme` and `prefers-reduced-motion`.
 - Accessibility: WCAG 2.2 AA, semantic HTML, visible focus, labelled controls, keyboard usable.
 - Test matrix in CI (Playwright): iPhone SE, Pixel 7, iPad, 1440px desktop.
-- Installable PWA is a later nice-to-have, not phase 1.
+- Installable PWA (web manifest, icons, service worker with offline fallback and cached shell) so people can add the site to their home screen. No app store, no cost. Filters collapse into a drawer on phones.
 
 ## 2. SEO (classic search)
 

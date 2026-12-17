@@ -13,7 +13,7 @@ Later tracks: source sync jobs (Notion, GitHub leads, Twitter agents), maintenan
 
 ## Rules for parallel work
 
-- Each agent works in its own directory and its own branch (`ws/db`, `ws/api`, `ws/mcp`, `ws/web`).
+- Each agent works in its own directory and on short-lived branches named per `docs/git-conventions.md`, for example `feat/db-initial-schema`, `feat/api-batch-ingest-endpoint`, `feat/mcp-push-jobs-tool`, `feat/web-responsive-job-list`. No generic names like `ws/db` or `wip`.
 - Contracts in `docs/` are the interface. Change a contract only with an ADR and note it in the PR title.
 - Rebase on `main` often. Small PRs.
 - Shared types live in `packages/shared/` (zod schemas for job payloads). The Worker, MCP and frontend all import them.

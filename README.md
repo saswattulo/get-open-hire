@@ -27,6 +27,7 @@ A free, open-source job portal. No ads, no paywall, no login. Jobs are pushed in
 | `docs/mcp.md` | MCP server tools |
 | `docs/seo-geo-aeo.md` | Search and AI-discovery requirements for the frontend |
 | `docs/workstreams.md` | How parallel agents split the work |
+| `docs/git-conventions.md` | Branch, commit and PR naming rules |
 | `docs/DECISIONS.md` | Decision log index |
 | `docs/decisions/` | One ADR per decision |
 | `.claude/skills/` | Reusable agent skills for this repo |

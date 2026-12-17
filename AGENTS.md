@@ -13,7 +13,10 @@ Rules for any coding agent (Claude Code, Codex, Cursor, others) working on Get O
 - All commits, PRs and comments are made on behalf of **Saswat Tulo**.
 - Git identity: `user.name = Saswat Tulo`, `user.email = saswattulo@gmail.com`.
 - Do NOT add `Co-Authored-By: Claude`, "Generated with Claude Code", or any AI attribution to commits, PR bodies, issues or code comments.
-- Write commit messages and PR text in the first person plural or neutral voice, like a normal maintainer. Use conventional commits (`feat:`, `fix:`, `docs:`, `chore:`).
+- Write commit messages and PR text in the first person plural or neutral voice, like a normal maintainer. Follow `docs/git-conventions.md` exactly:
+  - Branch: `type/scope-short-description`, for example `feat/api-batch-ingest-endpoint`. Never `wip`, `test`, `patch-1` or auto-generated names.
+  - Commit: `type(scope): imperative summary`, with a body that explains why.
+  - PR title: same format as a commit. Fill in the PR template. One concern per PR.
 
 ## Decision logging (mandatory)
 

@@ -13,5 +13,6 @@ Newest last. Every decision has an ADR in `docs/decisions/`. Status: Accepted, S
 | [0007](decisions/0007-naming-domain-license-donations.md) | 2026-12-17 | Name Get Open Hire, getopenhire.org, MIT, donations outside DB | Accepted |
 | [0008](decisions/0008-seo-geo-aeo-and-responsive.md) | 2026-12-17 | Frontend must be responsive, SEO, GEO and AEO friendly | Accepted |
 | [0009](decisions/0009-authorship-and-agent-rules.md) | 2026-12-17 | Commits on behalf of Saswat Tulo, no AI attribution; mandatory decision logging | Accepted |
+| [0010](decisions/0010-git-naming-conventions.md) | 2026-12-17 | Branch, commit and PR naming: type/scope-description, CI enforced | Accepted |
 
 To add one, use `.claude/skills/log-decision/SKILL.md`.
