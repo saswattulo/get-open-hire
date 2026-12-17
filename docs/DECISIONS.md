@@ -20,5 +20,6 @@ Newest last. Every decision has an ADR in `docs/decisions/`. Status: Accepted, S
 | [0014](decisions/0014-postgres-js-driver-for-worker.md) | 2026-12-17 | postgres.js behind a Queryable interface in the Worker | Accepted |
 | [0015](decisions/0015-allow-ai-crawlers.md) | 2026-12-17 | Allow AI crawlers in robots.txt | Accepted |
 | [0016](decisions/0016-in-isolate-rate-limiting.md) | 2026-12-17 | Best-effort per-isolate rate limiting for ingest | Accepted |
+| [0019](decisions/0019-public-endpoints-visitor-hash-and-limits.md) | 2026-12-17 | Public endpoints: daily-salted visitor hash, per-visitor limits, edge cache headers, trigram typo search | Accepted |
 
 To add one, use `.claude/skills/log-decision/SKILL.md`.
