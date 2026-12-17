@@ -20,5 +20,6 @@ Newest last. Every decision has an ADR in `docs/decisions/`. Status: Accepted, S
 | [0014](decisions/0014-postgres-js-driver-for-worker.md) | 2026-12-17 | postgres.js behind a Queryable interface in the Worker | Accepted |
 | [0015](decisions/0015-allow-ai-crawlers.md) | 2026-12-17 | Allow AI crawlers in robots.txt | Accepted |
 | [0016](decisions/0016-in-isolate-rate-limiting.md) | 2026-12-17 | Best-effort per-isolate rate limiting for ingest | Accepted |
+| [0020](decisions/0020-ci-workflows.md) | 2026-12-17 | CI on GitHub Actions: root lockfile, DB service container, pinned Playwright, informational npm audit | Accepted |
 
 To add one, use `.claude/skills/log-decision/SKILL.md`.
