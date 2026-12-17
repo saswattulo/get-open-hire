@@ -15,5 +15,6 @@ Newest last. Every decision has an ADR in `docs/decisions/`. Status: Accepted, S
 | [0009](decisions/0009-authorship-and-agent-rules.md) | 2026-12-17 | Commits on behalf of Saswat Tulo, no AI attribution; mandatory decision logging | Accepted |
 | [0010](decisions/0010-git-naming-conventions.md) | 2026-12-17 | Branch, commit and PR naming: type/scope-description, CI enforced | Accepted |
 | [0011](decisions/0011-astro-static-frontend.md) | 2026-12-17 | Astro static pre-rendering for the frontend on Cloudflare Pages | Accepted |
+| [0012](decisions/0012-allow-ai-crawlers.md) | 2026-12-17 | Allow AI crawlers in robots.txt and publish llms.txt | Accepted |
 
 To add one, use `.claude/skills/log-decision/SKILL.md`.
