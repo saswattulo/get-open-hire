@@ -13,4 +13,5 @@ compatibility_flags = ["nodejs_compat"]
 # For local dev copy .dev.vars.example to .dev.vars.
 
 # Route (enable once the domain is on Cloudflare):
+# Vercel serves the API from the same domain under /api (ADR-0023). On Workers, a custom domain would be:
 # routes = [{ pattern = "api.getopenhire.org", custom_domain = true }]

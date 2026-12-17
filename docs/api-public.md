@@ -1,6 +1,6 @@
 # Public read, report and tracker API
 
-Base: `https://api.getopenhire.org`, prefix `/v1`. No API key. Used by the frontend; see ADR-0019 for the design. Types for every response are exported from `@getopenhire/shared` (`SearchResponse`, `JobDetail`, `ReportResult`, `TrackerView`).
+Base on Vercel: `https://getopenhire.org/api`, routes `/api/v1/...` (Workers: `/v1/...`, ADR-0023). No API key. Used by the frontend; see ADR-0019 for the design. Types for every response are exported from `@getopenhire/shared` (`SearchResponse`, `JobDetail`, `ReportResult`, `TrackerView`).
 
 ## Conventions
 

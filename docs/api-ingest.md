@@ -1,6 +1,6 @@
 # Ingest API contract
 
-Base: `https://api.getopenhire.org` (Cloudflare Worker). Version prefix `/v1`.
+Base on Vercel: `https://getopenhire.org/api` (routes are `/api/v1/...`). On Cloudflare Workers the same routes are served without the `/api` prefix (`/v1/...`). Examples below show the `/v1` part. See ADR-0023.
 
 ## Auth
 
