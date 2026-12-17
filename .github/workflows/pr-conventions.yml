@@ -1,0 +1,33 @@
+name: PR conventions
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  check-names:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name and PR title
+        env:
+          BRANCH: ${{ github.head_ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types='feat|fix|docs|refactor|test|perf|chore|ci|build|revert'
+          scopes='db|api|mcp|web|shared|sync|seo|docs|ci|repo'
+          fail=0
+
+          if ! printf '%s' "$BRANCH" | grep -Eq "^(${types})/(${scopes})-[a-z0-9]+(-[a-z0-9]+){1,6}$"; then
+            echo "::error::Branch '$BRANCH' must look like type/scope-short-description, e.g. feat/api-batch-ingest-endpoint. See docs/git-conventions.md"
+            fail=1
+          fi
+
+          if ! printf '%s' "$TITLE" | grep -Eq "^(${types})\((${scopes})\): .{3,72}$"; then
+            echo "::error::PR title '$TITLE' must look like type(scope): summary, e.g. feat(api): add batch job ingest endpoint. See docs/git-conventions.md"
+            fail=1
+          fi
+
+          exit $fail
