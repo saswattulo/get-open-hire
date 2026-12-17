@@ -95,6 +95,8 @@ describe('searchJobs', () => {
   it('finds titles despite typos through trigram similarity', async () => {
     expect((await search({ q: 'pyhton developer' })).hits[0]?.title).toBe('Python Developer');
     expect((await search({ q: 'enginer' })).hits.map((h) => h.title)).toContain('Data Engineer');
+    expect((await search({ q: 'pythn' })).hits[0]?.title).toBe('Python Developer');
+    expect((await search({ q: 'develper' })).hits.map((h) => h.title)).toContain('Python Developer');
   });
 
   it('returns nothing, not an error, for unrelated or odd input', async () => {
