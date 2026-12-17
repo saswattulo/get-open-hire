@@ -16,7 +16,7 @@
     "ci:web": "scripts/ci-web-checks.sh"
   },
   "devDependencies": {
-    "typescript": "5.7.3",
+    "typescript": "7.0.2",
     "vitest": "2.1.8"
   }
 }
