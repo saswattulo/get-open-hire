@@ -19,3 +19,9 @@ Dependabot opens weekly PRs for npm and GitHub Actions versions (`.github/depend
 - `ci:web` installs Playwright 1.66.0 and Chromium without changing `package.json`.
 - `db.yml` and `web-checks.yml` are path-filtered, so do not mark them as required checks in branch protection. Require `CI` and `PR conventions`.
 - Writing a new workflow: pass PR titles, branch names and bodies through `env:`, never `${{ }}` inside `run:`; keep `permissions` minimal; do not use `pull_request_target`.
+
+## Dependabot PRs
+
+Dependabot branches are named `dependabot/...`. The `PR conventions` check skips the branch-name rule only when the PR author is `dependabot[bot]`; the title rule still applies (Dependabot is configured with `chore(repo)` style prefixes).
+
+The `Dependency review` job needs the repository's dependency graph. If it fails with `Forbidden`, enable it in GitHub: Settings, Advanced Security (Code security), Dependency graph.

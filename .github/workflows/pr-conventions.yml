@@ -15,12 +15,20 @@ jobs:
         env:
           BRANCH: ${{ github.head_ref }}
           TITLE: ${{ github.event.pull_request.title }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           types='feat|fix|docs|refactor|test|perf|chore|ci|build|revert'
           scopes='db|api|mcp|web|shared|sync|seo|docs|ci|repo'
           fail=0
 
-          if ! printf '%s' "$BRANCH" | grep -Eq "^(${types})/(${scopes})-[a-z0-9]+(-[a-z0-9]+){1,6}$"; then
+          # Dependabot names its own branches (dependabot/npm_and_yarn/...). Only exempt
+          # the branch name, and only when the PR author is the Dependabot bot.
+          skip_branch=0
+          if [ "$AUTHOR" = "dependabot[bot]" ] && printf '%s' "$BRANCH" | grep -Eq '^dependabot/'; then
+            skip_branch=1
+          fi
+
+          if [ "$skip_branch" = 0 ] && ! printf '%s' "$BRANCH" | grep -Eq "^(${types})/(${scopes})-[a-z0-9]+(-[a-z0-9]+){1,6}$"; then
             echo "::error::Branch '$BRANCH' must look like type/scope-short-description, e.g. feat/api-batch-ingest-endpoint. See docs/git-conventions.md"
             fail=1
           fi
