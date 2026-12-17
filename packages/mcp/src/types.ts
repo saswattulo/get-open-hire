@@ -2,7 +2,7 @@
  * Minimal local copy of the Ingest API payload types.
  *
  * The contract is docs/api-ingest.md. Keep this file in sync with it.
- * TODO: replace with imports from @getopenhire/shared once packages/shared lands.
+ * TODO: replace with imports from @getopenhire/shared (packages/shared has landed; switch over).
  */
 
 export interface JobInput {

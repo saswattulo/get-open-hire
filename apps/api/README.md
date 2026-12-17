@@ -17,7 +17,7 @@ The ingest Worker for Get Open Hire: Cloudflare Workers + Hono + TypeScript. It 
 src/app.ts        Hono app: auth, rate limit, routes (no I/O of its own)
 src/db.ts         Db interface the app depends on
 src/pg-db.ts      Postgres implementation (all SQL lives here) + postgres.js connection
-src/ratelimit.ts  Per-source limiter (best effort per isolate, ADR-0012)
+src/ratelimit.ts  Per-source limiter (best effort per isolate, ADR-0016)
 src/index.ts      Worker entry, wires the real pieces
 test/             Fake DB for HTTP tests, PGlite tests for the SQL, opt-in real-driver e2e
 ```
@@ -70,7 +70,7 @@ npm run deploy -w @openhire/api
 
 ## Notes and limits
 
-- Rate limiting is per Worker isolate, so it is approximate (ADR-0012).
-- The Worker opens one short-lived Postgres connection per request (ADR-0011). Add Hyperdrive via a new ADR if connection setup becomes a bottleneck.
+- Rate limiting is per Worker isolate, so it is approximate (ADR-0016).
+- The Worker opens one short-lived Postgres connection per request (ADR-0014). Add Hyperdrive via a new ADR if connection setup becomes a bottleneck.
 - Rows in a batch are processed sequentially so in-batch duplicates are detected. A 100-row batch is up to 100 round trips; keep an eye on Worker CPU time on the free plan.
 - Nothing logs raw keys, IPs or user agents.

@@ -5,7 +5,7 @@ export interface RateLimiter {
 
 /**
  * Fixed one-minute window per source, held in memory of the Worker isolate.
- * Best effort by design, see ADR-0012.
+ * Best effort by design, see ADR-0016.
  */
 export class InMemoryRateLimiter implements RateLimiter {
   private windows = new Map<string, { start: number; count: number }>();

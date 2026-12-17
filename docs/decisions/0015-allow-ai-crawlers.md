@@ -1,4 +1,4 @@
-# ADR-0012: Allow AI crawlers in robots.txt
+# ADR-0015: Allow AI crawlers in robots.txt
 
 - Date: 2026-12-17
 - Status: Accepted

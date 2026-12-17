@@ -1,4 +1,4 @@
-# ADR-0012: Best-effort in-isolate rate limiting for ingest
+# ADR-0016: Best-effort in-isolate rate limiting for ingest
 
 - Date: 2026-12-17
 - Status: Accepted

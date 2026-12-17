@@ -15,5 +15,10 @@ Newest last. Every decision has an ADR in `docs/decisions/`. Status: Accepted, S
 | [0009](decisions/0009-authorship-and-agent-rules.md) | 2026-12-17 | Commits on behalf of Saswat Tulo, no AI attribution; mandatory decision logging | Accepted |
 | [0010](decisions/0010-git-naming-conventions.md) | 2026-12-17 | Branch, commit and PR naming: type/scope-description, CI enforced | Accepted |
 | [0011](decisions/0011-mcp-server-implementation.md) | 2026-12-17 | MCP server: official SDK over stdio, env-only config, auto-split batches, local types until shared lands | Accepted |
+| [0012](decisions/0012-derived-vote-counters-and-expiry-function.md) | 2026-12-17 | Vote counters are derived from job_reports; SQL functions for reports and stale expiry | Accepted |
+| [0013](decisions/0013-astro-static-frontend.md) | 2026-12-17 | Astro static pre-rendering for the frontend (rebuild strategy to be decided) | Accepted |
+| [0014](decisions/0014-postgres-js-driver-for-worker.md) | 2026-12-17 | postgres.js behind a Queryable interface in the Worker | Accepted |
+| [0015](decisions/0015-allow-ai-crawlers.md) | 2026-12-17 | Allow AI crawlers in robots.txt | Accepted |
+| [0016](decisions/0016-in-isolate-rate-limiting.md) | 2026-12-17 | Best-effort per-isolate rate limiting for ingest | Accepted |
 
 To add one, use `.claude/skills/log-decision/SKILL.md`.

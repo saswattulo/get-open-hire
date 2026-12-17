@@ -1,4 +1,4 @@
-import type { PreparedJob } from '@openhire/shared';
+import type { PreparedJob } from '@getopenhire/shared';
 
 export interface SourceRow {
   id: string;

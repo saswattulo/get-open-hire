@@ -1,6 +1,6 @@
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { sha256Hex } from '@openhire/shared';
+import { sha256Hex } from '@getopenhire/shared';
 import { createApp } from '../src/app.js';
 import { openPostgresJs } from '../src/pg-db.js';
 import { InMemoryRateLimiter } from '../src/ratelimit.js';
