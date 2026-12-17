@@ -25,6 +25,7 @@ Newest last. Every decision has an ADR in `docs/decisions/`. Status: Accepted, S
 | [0019](decisions/0019-public-endpoints-visitor-hash-and-limits.md) | 2026-12-17 | Public endpoints: daily-salted visitor hash, per-visitor limits, edge cache headers, trigram typo search | Accepted |
 | [0020](decisions/0020-ci-workflows.md) | 2026-12-17 | CI on GitHub Actions: root lockfile, DB service container, pinned Playwright, informational npm audit | Accepted |
 | [0022](decisions/0022-no-dependabot.md) | 2026-12-17 | Remove Dependabot version updates for now; keep audit and dependency review | Accepted |
+| [0023](decisions/0023-vercel-services-single-project.md) | 2026-12-17 | One Vercel project: web at /, api under /api, web-to-api binding; MCP stays a local stdio tool | Accepted |
 | [0021](decisions/0021-vercel-for-initial-frontend-hosting.md) | 2026-12-17 | Deploy the frontend on Vercel first; API stays on Workers; Cloudflare Pages is the fallback | Accepted |
 
 To add one, use `.claude/skills/log-decision/SKILL.md`.

@@ -13,7 +13,7 @@ Transport: stdio.
       "command": "npx",
       "args": ["-y", "@getopenhire/mcp"],
       "env": {
-        "OPENHIRE_API_URL": "https://api.getopenhire.org",
+        "OPENHIRE_API_URL": "https://getopenhire.org/api",
         "OPENHIRE_API_KEY": "goh_live_..."
       }
     }

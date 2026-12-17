@@ -2,7 +2,7 @@ import type { ReportType } from '../types';
 
 /**
  * Browser-side report handler. MOCK: stores the vote in localStorage only.
- * Real version: POST https://api.getopenhire.org/v1/jobs/{id}/report { type } (docs/api-ingest.md).
+ * Real version: POST /api/v1/jobs/{id}/report { type } (docs/api-ingest.md).
  */
 export async function sendReport(jobId: string, type: ReportType): Promise<{ ok: boolean; mock: boolean; duplicate: boolean }> {
   const key = `goh:report:${jobId}`;

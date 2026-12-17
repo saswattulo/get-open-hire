@@ -80,3 +80,7 @@ npm run deploy -w @openhire/api
 - The Worker opens one short-lived Postgres connection per request (ADR-0014). Add Hyperdrive via a new ADR if connection setup becomes a bottleneck.
 - Rows in a batch are processed sequentially so in-batch duplicates are detected. A 100-row batch is up to 100 round trips; keep an eye on Worker CPU time on the free plan.
 - Nothing logs raw keys, IPs or user agents.
+
+## Vercel
+
+The same app also runs on Vercel as the `api` service (root `vercel.json`, entry `src/vercel.ts`). Vercel hands the service the original request path, so every route is under `/api` (for example `POST /api/v1/jobs`), and settings come from `process.env` instead of Worker bindings. Set `DATABASE_URL` (Neon pooled connection string), `VISITOR_HASH_SALT_SECRET` and, if needed, `SITE_ORIGIN` in the Vercel project's environment variables. The Worker entry (`src/index.ts`, `wrangler.toml`) is unchanged. See ADR-0023.

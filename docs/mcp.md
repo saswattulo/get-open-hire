@@ -33,7 +33,7 @@ Start with stdio (local agents) and add streamable HTTP later, hosted as a Worke
     "openhire": {
       "command": "npx",
       "args": ["-y", "@getopenhire/mcp"],
-      "env": { "OPENHIRE_API_URL": "https://api.getopenhire.org", "OPENHIRE_API_KEY": "goh_live_..." }
+      "env": { "OPENHIRE_API_URL": "https://getopenhire.org/api", "OPENHIRE_API_KEY": "goh_live_..." }
     }
   }
 }
