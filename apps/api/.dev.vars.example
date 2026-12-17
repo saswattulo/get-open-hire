@@ -1,2 +1,6 @@
 # Copy to .dev.vars (gitignored). Used by `wrangler dev`.
 DATABASE_URL=postgres://user:password@host/dbname
+# Long random string. Salts the visitor hash used for reports and public rate limits.
+VISITOR_HASH_SALT_SECRET=change-me
+# Origins allowed by CORS on the public endpoints (comma separated). Defaults to getopenhire.org.
+SITE_ORIGIN=http://localhost:4321
